@@ -1,12 +1,14 @@
-import React from "react"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { Navigate, Route, Routes } from "react-router-dom"
 import Dashboard from "./components/Dashboard"
+import HomePage from "./components/HomePage"
 
 export default function App() {
   return (
-    <h1>
-      <Dashboard/>
-    </h1>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 
