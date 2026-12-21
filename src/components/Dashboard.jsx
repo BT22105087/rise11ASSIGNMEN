@@ -1,7 +1,7 @@
 import React from 'react'
 import Navbar from './Navbar'
 import Sidebar from './Sidebar'
-import CenterArea from './CenterArea'
+import { Outlet } from 'react-router-dom'
 
 const Dashboard = () => {
   return (
@@ -9,7 +9,9 @@ const Dashboard = () => {
         <Navbar/>
         <div className='md:row-span-11 row-span-11 grid md:grid-cols-12'>
             <Sidebar/>
-            <CenterArea/>  
+            <div className='md:col-span-10'>
+              <Outlet/>
+            </div>
         </div>
         
     </div>
